@@ -6,6 +6,7 @@ extends Node
 @export var initial_spawn_id: String = "default"
 
 const FADE_DURATION: float = 0.35
+const CAMERA_ZOOM: float = 1.12
 const BACKGROUND_MUSIC: AudioStreamMP3 = preload("res://assets/audio/Through_the_Open_Window.mp3")
 const BACKGROUND_MUSIC_VOLUME_DB: float = -16.0
 
@@ -15,6 +16,7 @@ var _touch_controls_available: bool = false
 var _background_music_player: AudioStreamPlayer
 var _music_button: Button
 var _music_muted: bool = false
+var _fullscreen_button: Button
 
 @onready var world_container: Node2D = $WorldContainer
 @onready var myu: MyuController = $Myu
@@ -27,7 +29,11 @@ var _music_muted: bool = false
 
 
 func _ready() -> void:
+	camera.zoom = Vector2.ONE * CAMERA_ZOOM
 	_start_background_music()
+	_create_fullscreen_button()
+	get_viewport().size_changed.connect(_update_fullscreen_button_label)
+	_update_fullscreen_button_label()
 	_touch_controls_available = DisplayServer.is_touchscreen_available() or (OS.has_feature("web") and bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || ('ontouchstart' in window)")))
 	if _touch_controls_available:
 		controls_hint.text = "Touch arrows: move / climb   JUMP   USE"
@@ -76,8 +82,8 @@ func _create_music_button() -> void:
 	_music_button.offset_right = -24.0
 	_music_button.anchor_top = 0.0
 	_music_button.anchor_bottom = 0.0
-	_music_button.offset_top = 18.0
-	_music_button.offset_bottom = 54.0
+	_music_button.offset_top = 60.0
+	_music_button.offset_bottom = 96.0
 	_music_button.add_theme_font_size_override("font_size", 16)
 	_music_button.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78, 1.0))
 	_music_button.add_theme_stylebox_override("normal", _make_music_button_style(Color(0.15, 0.1, 0.07, 0.92)))
@@ -85,6 +91,29 @@ func _create_music_button() -> void:
 	_music_button.add_theme_stylebox_override("pressed", _make_music_button_style(Color(0.08, 0.06, 0.05, 0.96)))
 	_music_button.pressed.connect(_toggle_music_mute)
 	$UI.add_child(_music_button)
+
+
+func _create_fullscreen_button() -> void:
+	_fullscreen_button = Button.new()
+	_fullscreen_button.name = "FullscreenButton"
+	_fullscreen_button.tooltip_text = "Toggle full screen"
+	_fullscreen_button.focus_mode = Control.FOCUS_NONE
+	_fullscreen_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_fullscreen_button.anchor_left = 1.0
+	_fullscreen_button.anchor_right = 1.0
+	_fullscreen_button.offset_left = -164.0
+	_fullscreen_button.offset_right = -24.0
+	_fullscreen_button.anchor_top = 0.0
+	_fullscreen_button.anchor_bottom = 0.0
+	_fullscreen_button.offset_top = 18.0
+	_fullscreen_button.offset_bottom = 54.0
+	_fullscreen_button.add_theme_font_size_override("font_size", 16)
+	_fullscreen_button.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78, 1.0))
+	_fullscreen_button.add_theme_stylebox_override("normal", _make_music_button_style(Color(0.15, 0.1, 0.07, 0.92)))
+	_fullscreen_button.add_theme_stylebox_override("hover", _make_music_button_style(Color(0.27, 0.18, 0.1, 0.96)))
+	_fullscreen_button.add_theme_stylebox_override("pressed", _make_music_button_style(Color(0.08, 0.06, 0.05, 0.96)))
+	_fullscreen_button.pressed.connect(_toggle_fullscreen)
+	$UI.add_child(_fullscreen_button)
 
 
 func _make_music_button_style(background_color: Color) -> StyleBoxFlat:
@@ -103,6 +132,22 @@ func _toggle_music_mute() -> void:
 	_background_music_player.stream_paused = _music_muted
 	_music_button.text = "Music: Muted" if _music_muted else "Music: On"
 	_music_button.tooltip_text = "Turn background music on" if _music_muted else "Mute background music"
+
+
+func _toggle_fullscreen() -> void:
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	_update_fullscreen_button_label()
+
+
+func _update_fullscreen_button_label() -> void:
+	if _fullscreen_button == null:
+		return
+	var is_fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	_fullscreen_button.text = "Exit Full" if is_fullscreen else "Full Screen"
+	_fullscreen_button.tooltip_text = "Exit full screen" if is_fullscreen else "Fill the screen"
 
 
 func _check_verification_runner() -> void:
