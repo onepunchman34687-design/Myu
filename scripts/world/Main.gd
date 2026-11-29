@@ -12,6 +12,9 @@ const BACKGROUND_MUSIC_VOLUME_DB: float = -16.0
 var current_area: GameArea = null
 var _transitioning: bool = false
 var _touch_controls_available: bool = false
+var _background_music_player: AudioStreamPlayer
+var _music_button: Button
+var _music_muted: bool = false
 
 @onready var world_container: Node2D = $WorldContainer
 @onready var myu: MyuController = $Myu
@@ -52,12 +55,54 @@ func _ready() -> void:
 func _start_background_music() -> void:
 	var music_stream := BACKGROUND_MUSIC
 	music_stream.loop = true
-	var music_player := AudioStreamPlayer.new()
-	music_player.name = "BackgroundMusic"
-	music_player.stream = music_stream
-	music_player.volume_db = BACKGROUND_MUSIC_VOLUME_DB
-	add_child(music_player)
-	music_player.play()
+	_background_music_player = AudioStreamPlayer.new()
+	_background_music_player.name = "BackgroundMusic"
+	_background_music_player.stream = music_stream
+	_background_music_player.volume_db = BACKGROUND_MUSIC_VOLUME_DB
+	add_child(_background_music_player)
+	_background_music_player.play()
+	_create_music_button()
+
+
+func _create_music_button() -> void:
+	_music_button = Button.new()
+	_music_button.name = "MusicMuteButton"
+	_music_button.text = "Music: On"
+	_music_button.tooltip_text = "Mute background music"
+	_music_button.focus_mode = Control.FOCUS_NONE
+	_music_button.anchor_left = 1.0
+	_music_button.anchor_right = 1.0
+	_music_button.offset_left = -164.0
+	_music_button.offset_right = -24.0
+	_music_button.anchor_top = 0.0
+	_music_button.anchor_bottom = 0.0
+	_music_button.offset_top = 18.0
+	_music_button.offset_bottom = 54.0
+	_music_button.add_theme_font_size_override("font_size", 16)
+	_music_button.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78, 1.0))
+	_music_button.add_theme_stylebox_override("normal", _make_music_button_style(Color(0.15, 0.1, 0.07, 0.92)))
+	_music_button.add_theme_stylebox_override("hover", _make_music_button_style(Color(0.27, 0.18, 0.1, 0.96)))
+	_music_button.add_theme_stylebox_override("pressed", _make_music_button_style(Color(0.08, 0.06, 0.05, 0.96)))
+	_music_button.pressed.connect(_toggle_music_mute)
+	$UI.add_child(_music_button)
+
+
+func _make_music_button_style(background_color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = background_color
+	style.border_color = Color(0.5, 0.38, 0.25, 1.0)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	return style
+
+
+func _toggle_music_mute() -> void:
+	_music_muted = not _music_muted
+	_background_music_player.stream_paused = _music_muted
+	_music_button.text = "Music: Muted" if _music_muted else "Music: On"
+	_music_button.tooltip_text = "Turn background music on" if _music_muted else "Mute background music"
 
 
 func _check_verification_runner() -> void:
@@ -173,4 +218,4 @@ func _on_touch_viewport_size_changed() -> void:
 	if not _touch_controls_available:
 		return
 	var viewport_width := get_viewport().get_visible_rect().size.x
-	controls_hint.offset_right = maxf(320.0, viewport_width - 24.0)
+	controls_hint.offset_right = viewport_width - 184.0
