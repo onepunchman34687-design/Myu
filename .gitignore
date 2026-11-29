@@ -1,7 +1,14 @@
 # Godot generated files
 .godot/
+*.translation
 android/
+
 # Local editor / assistant metadata
 asset/
 .cloud-attachments/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
 
