@@ -6,6 +6,8 @@ extends Node
 @export var initial_spawn_id: String = "default"
 
 const FADE_DURATION: float = 0.35
+const BACKGROUND_MUSIC: AudioStreamMP3 = preload("res://assets/audio/Through_the_Open_Window.mp3")
+const BACKGROUND_MUSIC_VOLUME_DB: float = -16.0
 
 var current_area: GameArea = null
 var _transitioning: bool = false
@@ -22,6 +24,7 @@ var _touch_controls_available: bool = false
 
 
 func _ready() -> void:
+	_start_background_music()
 	_touch_controls_available = DisplayServer.is_touchscreen_available() or (OS.has_feature("web") and bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || ('ontouchstart' in window)")))
 	if _touch_controls_available:
 		controls_hint.text = "Touch arrows: move / climb   JUMP   USE"
@@ -44,6 +47,17 @@ func _ready() -> void:
 		load_area_packed(initial_area_scene, initial_spawn_id)
 
 	_check_verification_runner()
+
+
+func _start_background_music() -> void:
+	var music_stream := BACKGROUND_MUSIC
+	music_stream.loop = true
+	var music_player := AudioStreamPlayer.new()
+	music_player.name = "BackgroundMusic"
+	music_player.stream = music_stream
+	music_player.volume_db = BACKGROUND_MUSIC_VOLUME_DB
+	add_child(music_player)
+	music_player.play()
 
 
 func _check_verification_runner() -> void:
