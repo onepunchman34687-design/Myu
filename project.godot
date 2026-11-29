@@ -63,6 +63,18 @@ climb_down={
 ]
 }
 
+touch_climb_up={
+"deadzone": 0.2,
+"events": []
+}
+touch_climb_down={
+"deadzone": 0.2,
+"events": []
+}
+touch_interact={
+"deadzone": 0.2,
+"events": []
+}
 [physics]
 
 3d/physics_engine="Jolt Physics"

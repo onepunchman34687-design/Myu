@@ -59,7 +59,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if controls_enabled and event.is_action_pressed("interact"):
+	if controls_enabled and (event.is_action_pressed("interact") or event.is_action_pressed("touch_interact")):
 		_try_interact()
 
 
@@ -231,9 +231,10 @@ func _update_climb_detection() -> void:
 	if _climbing or _mantling or not controls_enabled:
 		return
 	# Only on a ladder, and only on a deliberate W/S + Space. Space anywhere else jumps.
-	if not Input.is_action_just_pressed("jump"):
+	var touch_climb_pressed := Input.is_action_just_pressed("touch_climb_up") or Input.is_action_just_pressed("touch_climb_down")
+	if not Input.is_action_just_pressed("jump") and not touch_climb_pressed:
 		return
-	if not Input.is_action_pressed("climb_up") and not Input.is_action_pressed("climb_down"):
+	if not touch_climb_pressed and not Input.is_action_pressed("climb_up") and not Input.is_action_pressed("climb_down"):
 		return
 	_climb_zone = _find_climb_zone()
 	if _climb_zone == null:
@@ -261,6 +262,8 @@ func _process_climb() -> void:
 	# happens on the ladder's centreline no matter where he took hold.
 	global_position.x = move_toward(global_position.x, _climb_zone.global_position.x, 240.0 * get_physics_process_delta_time())
 	var dir := Input.get_axis("climb_up", "climb_down")
+	if is_zero_approx(dir):
+		dir = Input.get_axis("touch_climb_up", "touch_climb_down")
 	velocity = Vector2(0.0, dir * climb_speed)
 	if dir < 0.0 and global_position.y <= _climb_zone.top_y + CLIMB_TOP_TOLERANCE:
 		_start_mantle()
@@ -303,6 +306,8 @@ func _update_climb_animation(delta: float) -> void:
 	if sprite.animation != &"climb":
 		sprite.play(&"climb")
 	var dir := Input.get_axis("climb_up", "climb_down")
+	if is_zero_approx(dir):
+		dir = Input.get_axis("touch_climb_up", "touch_climb_down")
 	sprite.speed_scale = 0.0 if is_zero_approx(dir) else 1.0
 	sprite.flip_h = _facing_dir < 0
 

@@ -9,6 +9,7 @@ const FADE_DURATION: float = 0.35
 
 var current_area: GameArea = null
 var _transitioning: bool = false
+var _touch_controls_available: bool = false
 
 @onready var world_container: Node2D = $WorldContainer
 @onready var myu: MyuController = $Myu
@@ -21,6 +22,13 @@ var _transitioning: bool = false
 
 
 func _ready() -> void:
+	_touch_controls_available = DisplayServer.is_touchscreen_available() or (OS.has_feature("web") and bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || ('ontouchstart' in window)")))
+	if _touch_controls_available:
+		controls_hint.text = "Touch arrows: move / climb   JUMP   USE"
+		controls_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
+		get_viewport().size_changed.connect(_on_touch_viewport_size_changed)
+		_on_touch_viewport_size_changed()
+
 	var game_events := get_node_or_null("/root/GameEvents")
 	if game_events != null:
 		game_events.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
@@ -143,5 +151,12 @@ func _on_dialogue_box_finished() -> void:
 # ── Interaction Prompt ───────────────────────────────────────────────────────
 
 func _on_interaction_prompt_changed(prompt_text: String, is_visible: bool) -> void:
-	interaction_hint.text = "[E] %s" % prompt_text
+	var action_hint := "[USE]" if _touch_controls_available else "[E]"
+	interaction_hint.text = "%s %s" % [action_hint, prompt_text]
 	interaction_hint.visible = is_visible
+
+func _on_touch_viewport_size_changed() -> void:
+	if not _touch_controls_available:
+		return
+	var viewport_width := get_viewport().get_visible_rect().size.x
+	controls_hint.offset_right = maxf(320.0, viewport_width - 24.0)

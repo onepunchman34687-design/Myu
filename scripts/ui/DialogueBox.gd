@@ -23,7 +23,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not _active:
 		return
-	if event.is_action_pressed("interact") or (event is InputEventMouseButton and event.pressed):
+	if event.is_action_pressed("interact") or event.is_action_pressed("touch_interact") or (event is InputEventMouseButton and event.pressed):
 		get_viewport().set_input_as_handled()
 		_advance()
 
@@ -51,10 +51,12 @@ func _show_current_line() -> void:
 		speaker = _speakers[_current_index]
 	speaker_label.text = speaker
 	text_label.text = _lines[_current_index]
+	var has_touch := DisplayServer.is_touchscreen_available() or (OS.has_feature("web") and bool(JavaScriptBridge.eval("navigator.maxTouchPoints > 0 || ('ontouchstart' in window)")))
+	var action_hint := "[USE]" if has_touch else "[E]"
 	if _current_index < _lines.size() - 1:
-		advance_hint.text = "[E] Continue..."
+		advance_hint.text = "%s Continue..." % action_hint
 	else:
-		advance_hint.text = "[E] Close"
+		advance_hint.text = "%s Close" % action_hint
 
 
 func _advance() -> void:
