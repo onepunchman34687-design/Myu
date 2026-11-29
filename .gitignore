@@ -7,6 +7,10 @@ android/
 asset/
 .cloud-attachments/
 
+# Web export and Vercel local metadata
+web/
+.vercel/
+
 # Operating system files
 .DS_Store
 Thumbs.db
