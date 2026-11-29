@@ -1,0 +1,125 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/world/heartwood/MyuBedroom.tscn" id="2_area"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Myu.tscn" id="3_myu"]
+[ext_resource type="Script" path="res://scripts/ui/DialogueBox.gd" id="4_dlg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Alegreya.ttf" id="5_font"]
+
+[sub_resource type="StyleBoxFlat" id="dialogue_panel_style"]
+bg_color = Color(0.15, 0.1, 0.07, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.38, 0.25, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+initial_area_scene = ExtResource("2_area")
+
+[node name="WorldContainer" type="Node2D" parent="."]
+
+[node name="Myu" parent="." instance=ExtResource("3_myu")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="AreaLabel" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 460.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.96, 0.9, 0.78, 0.95)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 22
+text = ""
+
+[node name="ControlsHint" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 620.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.84, 0.77, 0.66, 0.85)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 15
+text = "A / D or Arrows: Move   |   Space: Jump   |   W + Space on a ladder: Climb (W / S to move)   |   E: Interact"
+
+[node name="InteractionHint" type="Label" parent="UI"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -64.0
+offset_right = 260.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.98, 0.88, 0.65, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransitionFade" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.04, 0.03, 0)
+
+[node name="DialogueBox" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 80.0
+offset_top = 18.0
+offset_right = -80.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 1
+mouse_filter = 0
+theme_override_styles/panel = SubResource("dialogue_panel_style")
+script = ExtResource("4_dlg")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/DialogueBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DialogueBox/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="UI/DialogueBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.82, 0.48, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 21
+text = "Speaker"
+
+[node name="TextLabel" type="Label" parent="UI/DialogueBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.9, 0.82, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 19
+text = "Dialogue line goes here..."
+autowrap_mode = 2
+
+[node name="AdvanceHint" type="Label" parent="UI/DialogueBox/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.65, 0.52, 0.7)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+text = "[E] Continue..."

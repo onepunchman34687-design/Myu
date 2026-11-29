@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/travellers/mira_idle.png" id="2_sprite"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "mira"
+display_name = "Mira"
+role_title = "Traveller"
+sprite_frames = SubResource("frames")
+facing_left = true
+default_animation = &"idle"
+dialogue_lines = PackedStringArray("hello... Myu.. how are you, and did i just saw your uncle....?", "Ya he came to meet my family", "Oh.... thats seems wonderful i might.... as.... well.... greet him.......")
+line_speakers = PackedStringArray("", "Myu", "")
+repeat_lines = PackedStringArray("i might.... as.... well.... greet him.......")
+schedule_hint = "Rests at the house on the far side of the bridge."

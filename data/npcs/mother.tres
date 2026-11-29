@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "mother"
+display_name = "Mother"
+role_title = "Keeper of the Garden"
+facing_left = false
+default_animation = &"work"
+dialogue_lines = PackedStringArray("There you are, little sprout. I was just checking the planters.", "The Heartwood drinks deep when the resin runs warm. Every leaf we tend keeps the branch strong.", "Take your time waking up. The day can wait a few more minutes.")
+repeat_lines = PackedStringArray("If you head outside, stay on the main branch. The far boughs are not for small feet.")
+schedule_hint = "Tends the garden planters during the day."

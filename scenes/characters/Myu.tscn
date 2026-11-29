@@ -1,0 +1,153 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/MyuController.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_idle.png" id="2_idle1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_idle_2.png" id="3_idle2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_idle_3.png" id="4_idle3"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_idle_4.png" id="5_idle4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_1.png" id="6_walk1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_2.png" id="7_walk2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_3.png" id="8_walk3"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_4.png" id="9_walk4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_5.png" id="10_walk5"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_walk_6.png" id="11_walk6"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_jump.png" id="12_jump1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_jump_2.png" id="13_jump2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_fall.png" id="14_fall1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_fall_2.png" id="15_fall2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_land_1.png" id="16_land1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_land_2.png" id="17_land2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_climb_1.png" id="18_climb1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_climb_2.png" id="19_climb2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_climb_3.png" id="20_climb3"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/myu/myu_climb_4.png" id="21_climb4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_myu"]
+animations = [{
+"frames": [{
+"duration": 2.5,
+"texture": ExtResource("2_idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle2")
+}, {
+"duration": 0.7,
+"texture": ExtResource("4_idle3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_idle4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_walk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_walk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_walk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_walk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_walk6")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_jump1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jump2")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_fall1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_fall2")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_land1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_land2")
+}],
+	"loop": false,
+	"name": &"land",
+	"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_climb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_climb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_climb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_climb4")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 18.0
+height = 84.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 48.0
+
+[node name="Myu" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_max_angle = 0.872665
+script = ExtResource("1_ctrl")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuals"]
+sprite_frames = SubResource("SpriteFrames_myu")
+animation = &"idle"
+offset = Vector2(0, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -42)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="InteractionDetector" type="Area2D" parent="."]
+position = Vector2(0, -42)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -64)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

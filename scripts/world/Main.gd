@@ -1,0 +1,147 @@
+extends Node
+## Persistent root controller managing the active area scene, player placement,
+## camera limits, area transitions (with fade), and dialogue flow.
+
+@export var initial_area_scene: PackedScene
+@export var initial_spawn_id: String = "default"
+
+const FADE_DURATION: float = 0.35
+
+var current_area: GameArea = null
+var _transitioning: bool = false
+
+@onready var world_container: Node2D = $WorldContainer
+@onready var myu: MyuController = $Myu
+@onready var camera: Camera2D = $Myu/Camera2D
+@onready var interaction_hint: Label = $UI/InteractionHint
+@onready var area_label: Label = $UI/AreaLabel
+@onready var controls_hint: Label = $UI/ControlsHint
+@onready var transition_fade: ColorRect = $UI/TransitionFade
+@onready var dialogue_box: DialogueBox = $UI/DialogueBox
+
+
+func _ready() -> void:
+	var game_events := get_node_or_null("/root/GameEvents")
+	if game_events != null:
+		game_events.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
+		game_events.area_transition_requested.connect(_on_area_transition_requested)
+		game_events.dialogue_requested.connect(_on_dialogue_requested)
+	transition_fade.color.a = 0.0
+	interaction_hint.visible = false
+
+	if dialogue_box != null:
+		dialogue_box.dialogue_box_finished.connect(_on_dialogue_box_finished)
+
+	if initial_area_scene != null:
+		load_area_packed(initial_area_scene, initial_spawn_id)
+
+	_check_verification_runner()
+
+
+func _check_verification_runner() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--verify-script="):
+			var script_path := arg.trim_prefix("--verify-script=")
+			var script_res := load(script_path) as GDScript
+			if script_res == null:
+				push_error("Main: Failed to load verify script '%s'." % script_path)
+				get_tree().quit(1)
+				return
+			var runner := script_res.new() as Node
+			if runner == null:
+				push_error("Main: Verify script must extend Node.")
+				get_tree().quit(1)
+				return
+			add_child(runner)
+			return
+
+
+# ── Area Loading ──────────────────────────────────────────────────────────────
+
+func load_area(scene_path: String, spawn_id: String = "default") -> void:
+	var packed := load(scene_path) as PackedScene
+	if packed == null:
+		push_error("Main: Could not load area scene at '%s'." % scene_path)
+		return
+	load_area_packed(packed, spawn_id)
+
+
+func load_area_packed(packed_scene: PackedScene, spawn_id: String = "default") -> void:
+	if current_area != null:
+		current_area.queue_free()
+		current_area = null
+
+	var instance := packed_scene.instantiate()
+	current_area = instance as GameArea
+	if current_area == null:
+		push_error("Main: Area scene root must extend GameArea.")
+		instance.queue_free()
+		return
+
+	world_container.add_child(current_area)
+	myu.global_position = current_area.get_spawn_position(spawn_id)
+	myu.velocity = Vector2.ZERO
+
+	_apply_camera_limits(current_area.get_camera_limits())
+	area_label.text = current_area.area_title
+	var game_events := get_node_or_null("/root/GameEvents")
+	if game_events != null:
+		game_events.area_loaded.emit(current_area.area_title)
+
+
+func _apply_camera_limits(bounds: Rect2i) -> void:
+	camera.limit_left = bounds.position.x
+	camera.limit_top = bounds.position.y
+	camera.limit_right = bounds.position.x + bounds.size.x
+	camera.limit_bottom = bounds.position.y + bounds.size.y
+	camera.reset_smoothing()
+
+
+# ── Area Transitions (Fade) ──────────────────────────────────────────────────
+
+func _on_area_transition_requested(target_scene_path: String, target_spawn_id: String) -> void:
+	if _transitioning:
+		return
+	_transitioning = true
+	myu.controls_enabled = false
+	myu.velocity = Vector2.ZERO
+
+	var tween := create_tween()
+	tween.tween_property(transition_fade, "color:a", 1.0, FADE_DURATION)
+	tween.tween_callback(load_area.bind(target_scene_path, target_spawn_id))
+	tween.tween_interval(0.1)
+	tween.tween_property(transition_fade, "color:a", 0.0, FADE_DURATION)
+	tween.tween_callback(_on_transition_finished)
+
+
+func _on_transition_finished() -> void:
+	_transitioning = false
+	myu.controls_enabled = true
+
+
+# ── Dialogue ─────────────────────────────────────────────────────────────────
+
+func _on_dialogue_requested(speaker_name: String, lines: PackedStringArray, line_speakers: PackedStringArray) -> void:
+	if dialogue_box == null:
+		return
+	myu.controls_enabled = false
+	myu.velocity.x = 0.0
+	interaction_hint.visible = false
+	# The dialogue sits at the top of the screen; clear the corner labels so they don't collide.
+	area_label.visible = false
+	controls_hint.visible = false
+	dialogue_box.show_dialogue(speaker_name, lines, line_speakers)
+
+
+func _on_dialogue_box_finished() -> void:
+	area_label.visible = true
+	controls_hint.visible = true
+	myu.controls_enabled = true
+	myu.refresh_interaction_prompt()
+
+
+# ── Interaction Prompt ───────────────────────────────────────────────────────
+
+func _on_interaction_prompt_changed(prompt_text: String, is_visible: bool) -> void:
+	interaction_hint.text = "[E] %s" % prompt_text
+	interaction_hint.visible = is_visible

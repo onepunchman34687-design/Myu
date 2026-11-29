@@ -1,0 +1,166 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/wood_platform_tile.png" id="2_wood"]
+[ext_resource type="Script" path="res://scripts/world/InspectableProp.gd" id="3_prop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1920, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(64, 840)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceiling"]
+size = Vector2(1920, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_wide"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_mid"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_high"]
+size = Vector2(256, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sign"]
+radius = 36.0
+
+[node name="TestChamber" type="Node2D"]
+script = ExtResource("1_area")
+area_title = "Heartwood Test Grounds"
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -10
+
+[node name="DeepSkyWood" type="ColorRect" parent="Background"]
+offset_left = -200.0
+offset_top = -240.0
+offset_right = 2120.0
+offset_bottom = 860.0
+color = Color(0.145098, 0.105882, 0.0862745, 1)
+
+[node name="ParallaxFar" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.25, 0.25)
+
+[node name="FarTrunkA" type="Polygon2D" parent="Background/ParallaxFar"]
+color = Color(0.2, 0.145098, 0.113725, 1)
+polygon = PackedVector2Array(120, -160, 280, -160, 310, 740, 90, 740)
+
+[node name="FarTrunkB" type="Polygon2D" parent="Background/ParallaxFar"]
+color = Color(0.184314, 0.133333, 0.105882, 1)
+polygon = PackedVector2Array(680, -160, 820, -160, 850, 740, 650, 740)
+
+[node name="FarTrunkC" type="Polygon2D" parent="Background/ParallaxFar"]
+color = Color(0.207843, 0.152941, 0.117647, 1)
+polygon = PackedVector2Array(1240, -160, 1460, -160, 1490, 740, 1210, 740)
+
+[node name="ParallaxMid" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.55, 0.55)
+
+[node name="MidBoughArch" type="Polygon2D" parent="Background/ParallaxMid"]
+color = Color(0.262745, 0.192157, 0.145098, 1)
+polygon = PackedVector2Array(0, 120, 460, 20, 960, 70, 1520, -10, 1920, 90, 1920, -160, 0, -160)
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="FloorCollision" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(960, 660)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorVisual" type="Sprite2D" parent="Terrain/FloorCollision"]
+texture_repeat = 2
+texture = ExtResource("2_wood")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 120)
+
+[node name="LeftWallCollision" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(-32, 300)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="LeftWallVisual" type="Polygon2D" parent="Terrain/LeftWallCollision"]
+color = Color(0.278431, 0.192157, 0.137255, 1)
+polygon = PackedVector2Array(-32, -420, 32, -420, 32, 420, -32, 420)
+
+[node name="RightWallCollision" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1952, 300)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWallVisual" type="Polygon2D" parent="Terrain/RightWallCollision"]
+color = Color(0.278431, 0.192157, 0.137255, 1)
+polygon = PackedVector2Array(-32, -420, 32, -420, 32, 420, -32, 420)
+
+[node name="CeilingCollision" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(960, -152)
+shape = SubResource("RectangleShape2D_ceiling")
+
+[node name="LowPlatform" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(540, 496)
+shape = SubResource("RectangleShape2D_plat_wide")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/LowPlatform"]
+texture_repeat = 2
+texture = ExtResource("2_wood")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 32)
+
+[node name="MidPlatform" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(880, 384)
+shape = SubResource("RectangleShape2D_plat_mid")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/MidPlatform"]
+texture_repeat = 2
+texture = ExtResource("2_wood")
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 32)
+
+[node name="HighPlatform" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1240, 272)
+shape = SubResource("RectangleShape2D_plat_high")
+
+[node name="Visual" type="Sprite2D" parent="Terrain/HighPlatform"]
+texture_repeat = 2
+texture = ExtResource("2_wood")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 32)
+
+[node name="SlopeRamp" type="CollisionPolygon2D" parent="Terrain"]
+position = Vector2(1420, 600)
+polygon = PackedVector2Array(0, 0, 240, -96, 240, 0)
+
+[node name="Visual" type="Polygon2D" parent="Terrain/SlopeRamp"]
+color = Color(0.454902, 0.305882, 0.207843, 1)
+polygon = PackedVector2Array(0, 0, 240, -96, 240, 0)
+
+[node name="TestMarkerProp" type="Area2D" parent="."]
+position = Vector2(320, 568)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_prop")
+prompt_text = "Inspect Carved Lantern Post"
+inspection_note = "A warm amber lantern post guiding Heartwood neighbours home."
+
+[node name="PostVisual" type="Polygon2D" parent="TestMarkerProp"]
+color = Color(0.54902, 0.368627, 0.243137, 1)
+polygon = PackedVector2Array(-8, 32, 8, 32, 6, -42, -6, -42)
+
+[node name="LanternGlow" type="Polygon2D" parent="TestMarkerProp"]
+position = Vector2(0, -52)
+color = Color(0.968627, 0.745098, 0.341176, 1)
+polygon = PackedVector2Array(-10, 0, 0, -12, 10, 0, 0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestMarkerProp"]
+shape = SubResource("CircleShape2D_sign")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="default" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(180, 600)
+
+[node name="CameraBounds" type="Node2D" parent="."]
+
+[node name="TopLeft" type="Marker2D" parent="CameraBounds"]
+position = Vector2(0, -120)
+
+[node name="BottomRight" type="Marker2D" parent="CameraBounds"]
+position = Vector2(1920, 720)

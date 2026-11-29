@@ -1,0 +1,7 @@
+# Godot generated files
+.godot/
+android/
+# Local editor / assistant metadata
+.freebuff/
+.cloud-attachments/
+

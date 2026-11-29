@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/travellers/aki_idle.png" id="2_sprite"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_sprite")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "aki"
+display_name = "Aki"
+role_title = "Traveller"
+sprite_frames = SubResource("frames")
+facing_left = true
+default_animation = &"idle"
+dialogue_lines = PackedStringArray("hello little one, you have grown quite big now from last time i saw you.", "i came from here to meet your family")
+repeat_lines = PackedStringArray("i came from here to meet your family")
+schedule_hint = "Crosses the long bridge between the crown and the lower boughs."

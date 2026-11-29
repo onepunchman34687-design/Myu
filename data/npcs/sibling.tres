@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "sibling"
+display_name = "Sibling"
+role_title = "Fellow Adventurer"
+facing_left = true
+default_animation = &"work"
+dialogue_lines = PackedStringArray("You're finally up! I've been waiting forever.", "I found a vine outside that sways right over the branch. Don't tell Mother.", "Race you to the threshold - unless you're scared of the drop.")
+repeat_lines = PackedStringArray("Bet you can't jump as high as me. I've been practising all morning.")
+schedule_hint = "Always found near the garden, never still for long."

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "father"
+display_name = "Father"
+role_title = "Woodcarver"
+facing_left = false
+default_animation = &"work"
+dialogue_lines = PackedStringArray("Ah, Myu. Come look - I'm carving a new marker for the threshold.", "Your grandparent says the grain remembers every hand that has shaped it.", "One day you'll carve your own mark, and the tree will remember you too.")
+repeat_lines = PackedStringArray("Careful with the tools, sprout. Bent blades cut deeper than straight ones.")
+schedule_hint = "Works the carving bench from morning until the resin lamps are lit."

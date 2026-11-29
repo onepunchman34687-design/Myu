@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/NpcProfile.gd" id="1_npc_profile"]
+
+[resource]
+script = ExtResource("1_npc_profile")
+npc_id = "grandparent"
+display_name = "Grandparent"
+role_title = "Keeper of Stories"
+facing_left = false
+default_animation = &"idle"
+dialogue_lines = PackedStringArray("Come sit by the hearth a while, little one.", "Long before your branch grew, the Heartwood was only a seed in the dark. Everything above began somewhere below.", "The branches go on further than the eye can follow. One day you'll walk them.")
+repeat_lines = PackedStringArray("The window is my favourite story. It never ends the same way twice.")
+schedule_hint = "Keeps the hearth chair warm through most of the day."

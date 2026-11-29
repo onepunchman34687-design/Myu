@@ -1,0 +1,223 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
+[ext_resource type="Script" path="res://scripts/world/InspectableProp.gd" id="2_prop"]
+[ext_resource type="Script" path="res://scripts/world/Doorway.gd" id="3_door"]
+[ext_resource type="Script" path="res://scripts/world/OpeningSequence.gd" id="4_opening"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/soft_glow.png" id="5_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/backdrops/bedroom.webp" id="6_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/props/bed_nest.png" id="7_bed"]
+[ext_resource type="Script" path="res://scripts/world/Climbable.gd" id="8_climb"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(960, 48)
+
+[sub_resource type="RectangleShape2D" id="left_wall"]
+size = Vector2(48, 540)
+
+[sub_resource type="RectangleShape2D" id="right_wall"]
+size = Vector2(48, 540)
+
+[sub_resource type="RectangleShape2D" id="ceiling_shape"]
+size = Vector2(960, 48)
+
+[sub_resource type="RectangleShape2D" id="bed_shape"]
+size = Vector2(160, 60)
+
+
+[sub_resource type="CircleShape2D" id="prop_shape"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="door_shape"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="loft_left"]
+size = Vector2(76, 24)
+
+[sub_resource type="RectangleShape2D" id="loft_right"]
+size = Vector2(788, 24)
+
+[sub_resource type="RectangleShape2D" id="ladder_shape"]
+size = Vector2(56, 350)
+
+[node name="MyuBedroom" type="Node2D"]
+script = ExtResource("1_area")
+area_title = "Myu's Bedroom"
+
+[node name="OpeningSequence" type="Node" parent="."]
+script = ExtResource("4_opening")
+auto_walk_target_x = 700.0
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(480, 244)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_backdrop")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = -2
+
+[node name="NestWarmth" type="Sprite2D" parent="Lighting"]
+position = Vector2(310, 468)
+modulate = Color(0.98, 0.66, 0.34, 0.22)
+texture = ExtResource("5_glow")
+scale = Vector2(1.7, 1.3)
+
+[node name="KnotholeGlow" type="Sprite2D" parent="Lighting"]
+position = Vector2(760, 280)
+modulate = Color(0.45, 0.9, 0.9, 0.18)
+texture = ExtResource("5_glow")
+scale = Vector2(3.2, 2.8)
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="Floor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(480, 524)
+shape = SubResource("floor_shape")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(-24, 270)
+shape = SubResource("left_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(984, 270)
+shape = SubResource("right_wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(480, -24)
+shape = SubResource("ceiling_shape")
+
+[node name="BedPlatform" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(300, 470)
+shape = SubResource("bed_shape")
+
+[node name="LoftLeft" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(38, 176)
+shape = SubResource("loft_left")
+
+[node name="LoftRight" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(566, 176)
+shape = SubResource("loft_right")
+
+
+[node name="Nest" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(297, 469)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_bed")
+
+[node name="Ladder" type="Area2D" parent="." groups=["climbable"]]
+position = Vector2(105, 325)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("8_climb")
+top_y = 164.0
+top_exit_x = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+shape = SubResource("ladder_shape")
+
+[node name="Storypod" type="Node2D" parent="."]
+z_index = -1
+
+[node name="PodBody" type="Polygon2D" parent="Storypod"]
+color = Color(0.86, 0.62, 0.34, 1)
+polygon = PackedVector2Array(546, 386, 550, 366, 562, 358, 574, 366, 578, 386)
+
+[node name="PodShade" type="Polygon2D" parent="Storypod"]
+color = Color(0.62, 0.4, 0.24, 0.7)
+polygon = PackedVector2Array(562, 386, 578, 386, 574, 366, 562, 358)
+
+[node name="PodRim" type="Polygon2D" parent="Storypod"]
+color = Color(0.98, 0.82, 0.52, 0.6)
+polygon = PackedVector2Array(546, 386, 550, 366, 562, 358, 562, 362, 553, 369, 550, 386)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="WindowInspect" type="Area2D" parent="Props"]
+position = Vector2(760, 420)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_prop")
+prompt_text = "Look outside"
+inspection_note = "Through the knothole you can see distant branches glowing with resin lanterns. The tree stretches endlessly above and below."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/WindowInspect"]
+shape = SubResource("prop_shape")
+
+[node name="BookInspect" type="Area2D" parent="Props"]
+position = Vector2(560, 372)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_prop")
+prompt_text = "Read the storypod"
+inspection_note = "A well-worn tale-pod about the creatures who live in the Crown. Grandparent gave it to you."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/BookInspect"]
+shape = SubResource("prop_shape")
+
+[node name="DoorToFamily" type="Area2D" parent="."]
+position = Vector2(830, 470)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_door")
+prompt_text = "Go to Family Chamber"
+target_scene_path = "res://scenes/world/heartwood/FamilyChamber.tscn"
+target_spawn_id = "from_bedroom"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToFamily"]
+shape = SubResource("door_shape")
+
+[node name="Atmosphere" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Spores" type="CPUParticles2D" parent="Atmosphere"]
+position = Vector2(480, 300)
+amount = 28
+lifetime = 10.0
+preprocess = 6.0
+texture = ExtResource("5_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(530, 250)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 3.0
+initial_velocity_max = 13.0
+scale_amount_min = 0.05
+scale_amount_max = 0.16
+color = Color(0.55, 0.9, 0.86, 0.55)
+
+[node name="SporesWarm" type="CPUParticles2D" parent="Atmosphere"]
+position = Vector2(640, 380)
+amount = 10
+lifetime = 12.0
+preprocess = 5.0
+texture = ExtResource("5_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(300, 140)
+direction = Vector2(0, -1)
+spread = 25.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+scale_amount_min = 0.04
+scale_amount_max = 0.1
+color = Color(1, 0.8, 0.45, 0.45)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="default" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(300, 440)
+
+[node name="from_family" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(830, 470)
+
+[node name="CameraBounds" type="Node2D" parent="."]
+
+[node name="TopLeft" type="Marker2D" parent="CameraBounds"]
+position = Vector2(0, -60)
+
+[node name="BottomRight" type="Marker2D" parent="CameraBounds"]
+position = Vector2(960, 540)

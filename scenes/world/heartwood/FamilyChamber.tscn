@@ -1,0 +1,362 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
+[ext_resource type="Script" path="res://scripts/world/Doorway.gd" id="3_door"]
+[ext_resource type="Script" path="res://scripts/npc/NpcController.gd" id="4_npc"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/soft_glow.png" id="6_glow"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/mother_idle_1.png" id="7_m_i1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/mother_idle_2.png" id="8_m_i2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/mother_work_1.png" id="9_m_w1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/mother_work_2.png" id="10_m_w2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/father_idle_1.png" id="11_f_i1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/father_idle_2.png" id="12_f_i2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/father_work_1.png" id="13_f_w1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/father_work_2.png" id="14_f_w2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/sibling_idle_1.png" id="15_s_i1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/sibling_idle_2.png" id="16_s_i2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/sibling_work_1.png" id="17_s_w1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/sibling_work_2.png" id="18_s_w2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/grandparent_idle_1.png" id="19_g_i1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/grandparent_idle_2.png" id="20_g_i2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/grandparent_work_1.png" id="21_g_w1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/family/grandparent_work_2.png" id="22_g_w2"]
+[ext_resource type="Resource" path="res://data/npcs/mother.tres" id="23_mother"]
+[ext_resource type="Resource" path="res://data/npcs/father.tres" id="24_father"]
+[ext_resource type="Resource" path="res://data/npcs/sibling.tres" id="25_sibling"]
+[ext_resource type="Resource" path="res://data/npcs/grandparent.tres" id="26_grandparent"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/backdrops/family_livingroom.webp" id="27_backdrop"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(2200, 48)
+
+[sub_resource type="RectangleShape2D" id="left_wall"]
+size = Vector2(48, 600)
+
+[sub_resource type="RectangleShape2D" id="right_wall"]
+size = Vector2(48, 600)
+
+[sub_resource type="RectangleShape2D" id="ceiling_shape"]
+size = Vector2(2200, 48)
+
+[sub_resource type="CircleShape2D" id="door_shape"]
+radius = 40.0
+
+[sub_resource type="CircleShape2D" id="npc_shape"]
+radius = 42.0
+
+[sub_resource type="SpriteFrames" id="mother_frames"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": ExtResource("7_m_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m_i2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_m_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_m_w2")
+}],
+"loop": true,
+"name": &"work",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="father_frames"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": ExtResource("11_f_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_f_i2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_f_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_f_w2")
+}],
+"loop": true,
+"name": &"work",
+"speed": 4.0
+}]
+
+[sub_resource type="SpriteFrames" id="sibling_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_s_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_s_i2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_s_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_s_w2")
+}],
+"loop": true,
+"name": &"work",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="grandparent_frames"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("19_g_i1")
+}, {
+"duration": 1.5,
+"texture": ExtResource("20_g_i2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_g_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_g_w2")
+}],
+"loop": true,
+"name": &"work",
+"speed": 3.0
+}]
+
+[node name="FamilyChamber" type="Node2D"]
+script = ExtResource("1_area")
+area_title = "Family Chamber"
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+z_index = -20
+position = Vector2(1100, 232)
+scale = Vector2(1.403061, 1.071429)
+texture = ExtResource("27_backdrop")
+
+[node name="Lighting" type="Node2D" parent="."]
+z_index = -2
+
+[node name="ResinGlow" type="Sprite2D" parent="Lighting"]
+position = Vector2(300, 470)
+modulate = Color(1, 0.62, 0.26, 0.3)
+texture = ExtResource("6_glow")
+scale = Vector2(2.4, 1.8)
+
+[node name="HallGlow" type="Sprite2D" parent="Lighting"]
+position = Vector2(1100, 300)
+modulate = Color(0.55, 0.75, 0.8, 0.12)
+texture = ExtResource("6_glow")
+scale = Vector2(7.0, 4.0)
+
+[node name="PlanterGlow" type="Sprite2D" parent="Lighting"]
+position = Vector2(1750, 450)
+modulate = Color(0.4, 0.9, 0.85, 0.2)
+texture = ExtResource("6_glow")
+scale = Vector2(2.6, 1.8)
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="Floor" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1100, 524)
+shape = SubResource("floor_shape")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(-24, 300)
+shape = SubResource("left_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(2224, 300)
+shape = SubResource("right_wall")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain"]
+position = Vector2(1100, -24)
+shape = SubResource("ceiling_shape")
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Mother" type="Area2D" parent="NPCs"]
+position = Vector2(1720, 498)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+profile = ExtResource("23_mother")
+
+[node name="Visuals" type="Node2D" parent="NPCs/Mother"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCs/Mother/Visuals"]
+sprite_frames = SubResource("mother_frames")
+animation = &"work"
+offset = Vector2(0, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Mother"]
+shape = SubResource("npc_shape")
+
+[node name="Father" type="Area2D" parent="NPCs"]
+position = Vector2(1080, 498)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+profile = ExtResource("24_father")
+
+[node name="Visuals" type="Node2D" parent="NPCs/Father"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCs/Father/Visuals"]
+sprite_frames = SubResource("father_frames")
+animation = &"work"
+offset = Vector2(0, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Father"]
+shape = SubResource("npc_shape")
+
+[node name="Sibling" type="Area2D" parent="NPCs"]
+position = Vector2(1330, 498)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+profile = ExtResource("25_sibling")
+
+[node name="Visuals" type="Node2D" parent="NPCs/Sibling"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCs/Sibling/Visuals"]
+sprite_frames = SubResource("sibling_frames")
+animation = &"work"
+offset = Vector2(0, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Sibling"]
+shape = SubResource("npc_shape")
+
+[node name="Grandparent" type="Area2D" parent="NPCs"]
+position = Vector2(860, 498)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_npc")
+profile = ExtResource("26_grandparent")
+
+[node name="Visuals" type="Node2D" parent="NPCs/Grandparent"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCs/Grandparent/Visuals"]
+sprite_frames = SubResource("grandparent_frames")
+animation = &"idle"
+offset = Vector2(0, -52)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Grandparent"]
+shape = SubResource("npc_shape")
+
+[node name="DoorToBedroom" type="Area2D" parent="."]
+position = Vector2(2099, 470)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_door")
+prompt_text = "Go to Bedroom"
+target_scene_path = "res://scenes/world/heartwood/MyuBedroom.tscn"
+target_spawn_id = "from_family"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToBedroom"]
+shape = SubResource("door_shape")
+
+[node name="DoorToOutside" type="Area2D" parent="."]
+position = Vector2(146, 470)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_door")
+prompt_text = "Go outside"
+target_scene_path = "res://scenes/world/heartwood/HeartwoodThreshold.tscn"
+target_spawn_id = "from_family"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorToOutside"]
+shape = SubResource("door_shape")
+
+[node name="Atmosphere" type="Node2D" parent="."]
+z_index = 5
+
+[node name="SporesLeft" type="CPUParticles2D" parent="Atmosphere"]
+position = Vector2(500, 300)
+amount = 26
+lifetime = 11.0
+preprocess = 6.0
+texture = ExtResource("6_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(480, 250)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 3.0
+initial_velocity_max = 13.0
+scale_amount_min = 0.05
+scale_amount_max = 0.16
+color = Color(0.55, 0.9, 0.86, 0.5)
+
+[node name="SporesRight" type="CPUParticles2D" parent="Atmosphere"]
+position = Vector2(1700, 320)
+amount = 26
+lifetime = 12.0
+preprocess = 5.0
+texture = ExtResource("6_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(480, 250)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 3.0
+initial_velocity_max = 13.0
+scale_amount_min = 0.05
+scale_amount_max = 0.16
+color = Color(0.72, 0.68, 1, 0.45)
+
+[node name="Embers" type="CPUParticles2D" parent="Atmosphere"]
+position = Vector2(300, 480)
+amount = 14
+lifetime = 3.0
+preprocess = 2.0
+texture = ExtResource("6_glow")
+emission_shape = 3
+emission_rect_extents = Vector2(60, 10)
+direction = Vector2(0, -1)
+spread = 35.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_amount_min = 0.04
+scale_amount_max = 0.1
+color = Color(1, 0.62, 0.3, 0.85)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="default" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1100, 500)
+
+[node name="from_bedroom" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2080, 470)
+
+[node name="from_outside" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120, 470)
+
+[node name="CameraBounds" type="Node2D" parent="."]
+
+[node name="TopLeft" type="Marker2D" parent="CameraBounds"]
+position = Vector2(0, -60)
+
+[node name="BottomRight" type="Marker2D" parent="CameraBounds"]
+position = Vector2(2200, 548)
