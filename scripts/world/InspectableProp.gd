@@ -11,8 +11,8 @@ signal inspected(note: String)
 
 func interact(_actor: Node) -> void:
 	inspected.emit(inspection_note)
-	if inspection_note.strip_edges().is_empty():
-		return
 	var game_events := get_node_or_null("/root/GameEvents")
 	if game_events != null:
-		game_events.dialogue_requested.emit(speaker_name, PackedStringArray([inspection_note]))
+		game_events.prop_inspected.emit(name, inspection_note)
+		if not inspection_note.strip_edges().is_empty():
+			game_events.dialogue_requested.emit(speaker_name, PackedStringArray([inspection_note]))

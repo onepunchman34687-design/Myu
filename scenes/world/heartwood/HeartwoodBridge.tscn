@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
 [ext_resource type="Script" path="res://scripts/world/Doorway.gd" id="2_door"]
@@ -8,8 +8,11 @@
 [ext_resource type="Resource" path="res://data/npcs/aki.tres" id="6_aki"]
 [ext_resource type="Resource" path="res://data/npcs/mira.tres" id="7_mira"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/InspectableProp.tscn" id="21_prop"]
+
 [sub_resource type="RectangleShape2D" id="wall_shape"]
 size = Vector2(48, 800)
+
 
 [sub_resource type="CircleShape2D" id="npc_shape"]
 radius = 42.0
@@ -43,7 +46,7 @@ scale = Vector2(2.6, 2.0)
 collision_layer = 1
 
 [node name="Deck" type="CollisionPolygon2D" parent="Terrain"]
-polygon = PackedVector2Array(0, 466, 430, 462, 700, 486, 900, 500, 1150, 522, 1280, 539, 1280, 800, 0, 800)
+polygon = PackedVector2Array(0, 485, 430, 481, 700, 505, 900, 519, 1150, 541, 1280, 558, 1280, 800, 0, 800)
 
 [node name="LeftWall" type="CollisionShape2D" parent="Terrain"]
 position = Vector2(-24, 420)
@@ -68,7 +71,7 @@ shape = SubResource("npc_shape")
 [node name="NPCs" type="Node2D" parent="."]
 
 [node name="Aki" type="Area2D" parent="NPCs"]
-position = Vector2(700, 484)
+position = Vector2(700, 503)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("3_npc")
@@ -83,7 +86,7 @@ offset = Vector2(0, -52)
 shape = SubResource("npc_shape")
 
 [node name="Mira" type="Area2D" parent="NPCs"]
-position = Vector2(1120, 519)
+position = Vector2(1120, 530)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("3_npc")
@@ -117,13 +120,18 @@ scale_amount_min = 0.05
 scale_amount_max = 0.16
 color = Color(0.86, 0.78, 0.58, 0.45)
 
+
+[node name="RootInscription" parent="." instance=ExtResource("21_prop")]
+position = Vector2(330, 430)
+prompt_text = "Read the root inscription"
+inspection_note = "A worn bridge post bears a note: “Look beneath the quiet span for a gift from the tree.”"
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="default" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(420, 462)
+position = Vector2(420, 481)
 
 [node name="from_outside" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(200, 462)
+position = Vector2(200, 481)
 
 [node name="CameraBounds" type="Node2D" parent="."]
 

@@ -1,15 +1,19 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
 [ext_resource type="Script" path="res://scripts/world/Doorway.gd" id="2_door"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/soft_glow.png" id="3_glow"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/backdrops/outside_world.webp" id="4_backdrop"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/InspectableProp.tscn" id="21_prop"]
+
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(1600, 48)
 
+
 [sub_resource type="RectangleShape2D" id="left_wall"]
 size = Vector2(48, 900)
+
 
 [sub_resource type="CircleShape2D" id="door_shape"]
 radius = 40.0
@@ -92,6 +96,11 @@ scale_amount_min = 0.05
 scale_amount_max = 0.18
 color = Color(0.72, 0.68, 1, 0.5)
 
+
+[node name="RootInscription" parent="." instance=ExtResource("21_prop")]
+position = Vector2(300, 490)
+prompt_text = "Read the root inscription"
+inspection_note = "A tiny carving points toward the upper roots, where the Heartwood holds its oldest seeds."
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="default" type="Marker2D" parent="SpawnPoints"]

@@ -21,3 +21,6 @@ signal dialogue_finished()
 
 @warning_ignore("unused_signal")
 signal area_transition_requested(target_scene_path: String, target_spawn_id: String)
+
+@warning_ignore("unused_signal")
+signal prop_inspected(prop_name: String, inspection_note: String)

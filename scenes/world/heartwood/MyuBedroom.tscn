@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/GameArea.gd" id="1_area"]
 [ext_resource type="Script" path="res://scripts/world/InspectableProp.gd" id="2_prop"]
@@ -9,33 +9,44 @@
 [ext_resource type="Texture2D" path="res://assets/art/environment/props/bed_nest.png" id="7_bed"]
 [ext_resource type="Script" path="res://scripts/world/Climbable.gd" id="8_climb"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/InspectableProp.tscn" id="21_prop"]
+
 [sub_resource type="RectangleShape2D" id="floor_shape"]
 size = Vector2(960, 48)
+
 
 [sub_resource type="RectangleShape2D" id="left_wall"]
 size = Vector2(48, 540)
 
+
 [sub_resource type="RectangleShape2D" id="right_wall"]
 size = Vector2(48, 540)
 
+
 [sub_resource type="RectangleShape2D" id="ceiling_shape"]
 size = Vector2(960, 48)
+
 
 [sub_resource type="RectangleShape2D" id="bed_shape"]
 size = Vector2(160, 60)
 
 
+
 [sub_resource type="CircleShape2D" id="prop_shape"]
 radius = 36.0
+
 
 [sub_resource type="CircleShape2D" id="door_shape"]
 radius = 40.0
 
+
 [sub_resource type="RectangleShape2D" id="loft_left"]
 size = Vector2(76, 24)
 
+
 [sub_resource type="RectangleShape2D" id="loft_right"]
 size = Vector2(788, 24)
+
 
 [sub_resource type="RectangleShape2D" id="ladder_shape"]
 size = Vector2(56, 350)
@@ -206,6 +217,11 @@ scale_amount_min = 0.04
 scale_amount_max = 0.1
 color = Color(1, 0.8, 0.45, 0.45)
 
+
+[node name="RootInscription" parent="." instance=ExtResource("21_prop")]
+position = Vector2(190, 470)
+prompt_text = "Read the root inscription"
+inspection_note = "A little seed nestles in a warm crack beneath the loft. Someone tucked it here for a curious climber."
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="default" type="Marker2D" parent="SpawnPoints"]
